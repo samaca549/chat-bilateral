@@ -1,8 +1,11 @@
 Implementación de un Chat Bidireccional con Sockets en Python
 
 Este documento tiene como propósito explicar el funcionamiento y la lógica general del programa desarrollado para implementar un chat bidireccional entre un servidor y un cliente utilizando sockets TCP y programación concurrente con hilos en Python. El objetivo principal es permitir que tanto el servidor como el cliente puedan enviar y recibir mensajes simultáneamente sin bloquear la ejecución.
+SERVIDOR AL CORRER EL PROGRAMA
 <img width="384" height="97" alt="{9D063A52-A3EB-49AE-8961-1B1BAED589F9}" src="https://github.com/user-attachments/assets/60e0e790-6c2a-4c45-a645-9729e13d970d" />
+CLIENTE AL CORRER AL PROGRAMA
 <img width="352" height="82" alt="{D1699676-CEA5-4276-858D-D0E9194F752C}" src="https://github.com/user-attachments/assets/18584f39-c1b4-48f1-859d-ebf8e1302450" />
+SERVIDOR SE CONECTA
 <img width="376" height="189" alt="{440A5628-31ED-41DB-94B7-1D6A40CC9F3A}" src="https://github.com/user-attachments/assets/bfd7655e-05f3-411a-a7d0-8832f8256592" />
 
 1. Descripción general del sistema
