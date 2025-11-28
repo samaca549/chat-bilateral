@@ -1,72 +1,45 @@
-Implementación de un Chat Bidireccional con Sockets en Python
+Implementación de Chat Bidireccional con Sockets y Hilos en Python
+Este documento describe la arquitectura y lógica de un sistema de chat cliente-servidor desarrollado en Python. El sistema utiliza Sockets TCP para la transmisión de datos y la librería threading para la gestión de procesos concurrentes, permitiendo que ambos extremos envíen y reciban mensajes simultáneamente sin bloquear la ejecución.
 
-Este documento tiene como propósito explicar el funcionamiento y la lógica general del programa desarrollado para implementar un chat bidireccional entre un servidor y un cliente utilizando sockets TCP y programación concurrente con hilos en Python. El objetivo principal es permitir que tanto el servidor como el cliente puedan enviar y recibir mensajes simultáneamente sin bloquear la ejecución.
-SERVIDOR AL CORRER EL PROGRAMA
-<img width="384" height="97" alt="{9D063A52-A3EB-49AE-8961-1B1BAED589F9}" src="https://github.com/user-attachments/assets/60e0e790-6c2a-4c45-a645-9729e13d970d" />
-CLIENTE AL CORRER AL PROGRAMA
-<img width="352" height="82" alt="{D1699676-CEA5-4276-858D-D0E9194F752C}" src="https://github.com/user-attachments/assets/18584f39-c1b4-48f1-859d-ebf8e1302450" />
-SERVIDOR SE CONECTA
-<img width="376" height="189" alt="{440A5628-31ED-41DB-94B7-1D6A40CC9F3A}" src="https://github.com/user-attachments/assets/bfd7655e-05f3-411a-a7d0-8832f8256592" />
+1. Inicialización del Sistema
+El proyecto consta de dos terminales ejecutándose independientemente. A continuación se muestra el estado inicial de cada componente al arrancar el programa.
 
-1. Descripción general del sistema
+Estado del Servidor al iniciar: El servidor se pone en marcha, crea el socket y queda a la espera de conexiones entrantes.
 
-El proyecto está dividido en dos programas independientes: un servidor y un cliente. Ambos se ejecutan en terminales distintas y establecen una comunicación mediante un socket TCP. El uso de TCP garantiza una conexión estable y confiable, lo cual es fundamental para el intercambio continuo de mensajes.
+Estado del Cliente al iniciar: El cliente inicia su ejecución preparándose para solicitar la conexión al puerto designado.
 
-Además, tanto el servidor como el cliente utilizan hilos (threads). Esto es esencial porque permite que cada programa pueda escuchar mensajes entrantes mientras el usuario escribe mensajes de salida. Sin hilos, la aplicación quedaría esperando a que lleguen datos, bloqueando la posibilidad de escribir, o viceversa.
+Establecimiento de Conexión: Una vez el cliente solicita el acceso, el servidor acepta la conexión y se establece el canal de comunicación.
 
-2. Funcionamiento del servidor
+2. Arquitectura y Lógica Operativa
+El sistema opera bajo un esquema Full-Duplex simulado mediante hilos. El uso del protocolo TCP garantiza una conexión estable y confiable, fundamental para el intercambio continuo de mensajes.
 
-El servidor es el punto inicial de la comunicación. Su funcionamiento se puede resumir en los siguientes pasos:
+Funcionamiento del Servidor
+Es el punto inicial de la comunicación. Sus pasos clave son:
 
-Crea un socket TCP específico para conexiones de tipo flujo.
+Bind y Listen: Vincula el socket a localhost y un puerto fijo, escuchando peticiones.
 
+Aceptación: Al conectarse un usuario, acepta la conexión e inicia un hilo secundario dedicado exclusivamente a recibir mensajes.
 
-Lo vincula a una dirección y a un puerto local, en este caso localhost y un puerto fijo.
+Hilo Principal: El servidor mantiene el hilo principal libre para que el administrador pueda escribir y enviar mensajes en cualquier momento.
 
-Comienza a escuchar conexiones entrantes.
+Funcionamiento del Cliente
+Opera simétricamente al servidor una vez conectado:
 
-Cuando un cliente se conecta, el servidor acepta la conexión y establece un canal de comunicación.
+Conexión: Se conecta a la dirección IP y puerto del servidor.
 
-Para poder recibir mensajes sin detener el flujo de ejecución, inicia un hilo dedicado exclusivamente a la recepción de datos provenientes del cliente.
+Recepción: Inicia su propio hilo independiente para escuchar lo que envía el servidor.
 
-En el hilo principal, el servidor se queda leyendo los mensajes que el usuario del servidor escribe y enviándolos al cliente.
+Envío: Permite al usuario escribir desde el hilo principal.
 
-Cuando cualquiera de los dos envía el comando “salir”, la conexión se cierra de manera controlada.
+3. Comunicación Bidireccional y Concurrencia
+El aspecto técnico más relevante de esta implementación es el uso de hilos (threads). Sin ellos, el chat sería secuencial (bloqueante): un usuario tendría que esperar a recibir una respuesta para poder escribir otra vez.
 
-De este modo, el servidor puede recibir mensajes en segundo plano mientras el usuario del servidor continúa escribiendo.
+Beneficios de la implementación con hilos:
 
-3. Funcionamiento del cliente
+No bloqueante: La recepción de mensajes ocurre en segundo plano.
 
-El cliente comparte la misma lógica operativa que el servidor, con la diferencia de que no escucha conexiones, sino que se conecta al servidor ya iniciado.
+Fluidez: Ambos usuarios pueden escribir múltiples veces sin esperar turno.
 
-Su funcionamiento se resume así:
+Simetría: Tanto cliente como servidor tienen capacidad de envío y escucha simultánea.
 
-Crea un socket TCP.
-
-Se conecta al servidor utilizando la dirección y el puerto configurados.
-
-Muestra un mensaje indicando que la conexión fue exitosa.
-
-Inicia un hilo independiente para recibir mensajes enviados desde el servidor.
-
-En el hilo principal, el usuario del cliente escribe mensajes que se envían al servidor.
-
-Al igual que en el servidor, el cliente puede cerrar la comunicación escribiendo el comando “salir”.
-
-El cliente y el servidor funcionan simétricamente: ambos tienen un hilo de recepción y un hilo principal dedicado al envío.
-
-4. Comunicación bidireccional
-
-El uso de hilos permite que cada lado del chat pueda enviar y recibir mensajes al mismo tiempo. Sin esta estructura, la comunicación quedaría limitada a un esquema rígido donde un extremo debería esperar a que el otro termine de escribir o enviar datos, lo cual no es práctico para un chat.
-
-Con los hilos se logra:
-
-Recepción continua de mensajes sin bloquear la ejecución.
-<img width="960" height="341" alt="{A0D50899-4386-4588-AE55-692E78F58E99}" src="https://github.com/user-attachments/assets/ff0b1992-33e8-4abc-8547-1242eb5fc61b" />
-<img width="625" height="232" alt="{F355F462-4F3C-4A96-A652-24DE5C0D876C}" src="https://github.com/user-attachments/assets/3718f598-b33c-4d26-bf35-44d682a734c1" />
-
-Escritura libre en cualquier momento por parte del usuario.
-
-Fluidez en el intercambio de mensajes.
-
-Simulación similar a un chat real.
+Demostración del intercambio de mensajes: En las siguientes imágenes se aprecia cómo el flujo de mensajes es continuo y se gestiona la desconexión o el intercambio de datos en tiempo real.
