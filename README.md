@@ -16,7 +16,6 @@ Además, tanto el servidor como el cliente utilizan hilos (threads). Esto es ese
 El servidor es el punto inicial de la comunicación. Su funcionamiento se puede resumir en los siguientes pasos:
 
 Crea un socket TCP específico para conexiones de tipo flujo.
-<img width="721" height="885" alt="{0EB4236A-849C-459A-88BD-1BD57C138663}" src="https://github.com/user-attachments/assets/d83f608c-4bf3-43d0-b1f7-216ac852c753" />
 
 
 Lo vincula a una dirección y a un puerto local, en este caso localhost y un puerto fijo.
@@ -52,7 +51,6 @@ En el hilo principal, el usuario del cliente escribe mensajes que se envían al 
 Al igual que en el servidor, el cliente puede cerrar la comunicación escribiendo el comando “salir”.
 
 El cliente y el servidor funcionan simétricamente: ambos tienen un hilo de recepción y un hilo principal dedicado al envío.
-<img width="705" height="863" alt="{FAE74E19-16D8-4FBF-A0E8-4B6823E66034}" src="https://github.com/user-attachments/assets/05c04ad6-6c75-4a62-9f13-95ee6d564b74" />
 
 4. Comunicación bidireccional
 
